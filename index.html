@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PulseChat — Real-Time Messaging</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ===== AUTH SCREEN ===== -->
+<div id="auth-screen" class="screen active">
+  <div class="auth-card">
+    <div class="brand">
+      <span class="brand-dot"></span>
+      <h1>PulseChat</h1>
+    </div>
+    <p class="tagline">Real-time messaging, reimagined.</p>
+
+    <div class="auth-tabs">
+      <button class="tab-btn active" data-tab="login">Log In</button>
+      <button class="tab-btn" data-tab="signup">Sign Up</button>
+    </div>
+
+    <form id="login-form" class="auth-form active">
+      <label>Username</label>
+      <input type="text" id="login-username" placeholder="e.g. alex_writes" required>
+      <label>Password</label>
+      <input type="password" id="login-password" placeholder="••••••••" required>
+      <button type="submit" class="primary-btn">Log In</button>
+      <p class="hint">Try any username — this demo creates the account if it doesn't exist.</p>
+    </form>
+
+    <form id="signup-form" class="auth-form">
+      <label>Display Name</label>
+      <input type="text" id="signup-name" placeholder="Alex Rivera" required>
+      <label>Username</label>
+      <input type="text" id="signup-username" placeholder="alex_writes" required>
+      <label>Password</label>
+      <input type="password" id="signup-password" placeholder="••••••••" required>
+      <label>Avatar Color</label>
+      <div id="color-picker" class="color-picker"></div>
+      <button type="submit" class="primary-btn">Create Account</button>
+    </form>
+  </div>
+</div>
+
+<!-- ===== MAIN APP ===== -->
+<div id="app-screen" class="screen">
+  <div class="app-shell">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="me">
+          <div class="avatar" id="my-avatar"></div>
+          <div>
+            <div class="me-name" id="my-name"></div>
+            <div class="status-row">
+              <span class="status-dot online"></span>
+              <select id="status-select">
+                <option value="online">Online</option>
+                <option value="away">Away</option>
+                <option value="busy">Busy</option>
+              </select>
+            </div>
+          </div>
+        </div>
+        <button id="logout-btn" title="Log out">⏻</button>
+      </div>
+
+      <div class="search-box">
+        <input type="text" id="search-input" placeholder="Search rooms or users...">
+      </div>
+
+      <div class="sidebar-section">
+        <div class="section-title">
+          <span>Rooms</span>
+          <button id="new-room-btn" title="Create room">+</button>
+        </div>
+        <ul id="room-list" class="list"></ul>
+      </div>
+
+      <div class="sidebar-section">
+        <div class="section-title"><span>Direct Messages</span></div>
+        <ul id="dm-list" class="list"></ul>
+      </div>
+
+      <div class="sidebar-section">
+        <div class="section-title"><span>All Users</span></div>
+        <ul id="user-list" class="list"></ul>
+      </div>
+    </aside>
+
+    <!-- CHAT MAIN -->
+    <main class="chat-main">
+      <header class="chat-header">
+        <div class="chat-header-info">
+          <div class="chat-title" id="chat-title">#general</div>
+          <div class="chat-subtitle" id="chat-subtitle">3 members</div>
+        </div>
+        <div class="chat-header-actions">
+          <span id="typing-indicator" class="typing-indicator"></span>
+        </div>
+      </header>
+
+      <div id="messages" class="messages"></div>
+
+      <div class="composer">
+        <input type="file" id="file-input" hidden>
+        <button id="attach-btn" title="Attach file">📎</button>
+        <div id="file-preview" class="file-preview"></div>
+        <input type="text" id="message-input" placeholder="Type a message..." autocomplete="off">
+        <button id="emoji-btn" title="Emoji">😊</button>
+        <button id="send-btn" class="primary-btn">Send</button>
+      </div>
+      <div id="emoji-panel" class="emoji-panel"></div>
+    </main>
+  </div>
+
+  <!-- TOAST / NOTIFICATION CONTAINER -->
+  <div id="toast-container"></div>
+
+  <!-- NEW ROOM MODAL -->
+  <div id="room-modal" class="modal-overlay">
+    <div class="modal">
+      <h3>Create a Room</h3>
+      <input type="text" id="room-name-input" placeholder="Room name, e.g. design-team">
+      <div class="modal-actions">
+        <button id="cancel-room-btn" class="ghost-btn">Cancel</button>
+        <button id="create-room-btn" class="primary-btn">Create</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
